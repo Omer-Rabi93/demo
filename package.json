@@ -1,7 +1,18 @@
 {
-  "name": "demo-app",
-  "version": "0.1.0",
+  "name": "task-manager-demo",
+  "version": "1.0.0",
+  "description": "A beautiful, modern React TypeScript task management application with stunning UI design",
   "private": true,
+  "author": "Demo Developer",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "typescript",
+    "task-manager",
+    "demo",
+    "modern-ui",
+    "responsive"
+  ],
   "dependencies": {
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.7.0",
@@ -21,7 +32,11 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "lint": "eslint src --ext .ts,.tsx",
+    "lint:fix": "eslint src --ext .ts,.tsx --fix",
+    "type-check": "tsc --noEmit",
+    "preview": "npm run build && serve -s build"
   },
   "eslintConfig": {
     "extends": [
