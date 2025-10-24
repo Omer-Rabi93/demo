@@ -190,7 +190,7 @@ body {
   border-radius: 15px;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
-  border-left: 4px solid #667eea;
+  border-inline-start: 4px solid #667eea;
 }
 
 .task-item:hover {
@@ -200,7 +200,7 @@ body {
 
 .task-item.completed {
   opacity: 0.7;
-  border-left-color: #28a745;
+  border-inline-start-color: #28a745;
 }
 
 .task-content {

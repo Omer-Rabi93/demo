@@ -71,6 +71,19 @@ function App() {
     }
   };
 
+  const getPriorityLabel = (priority: 'low' | 'medium' | 'high') => {
+    switch (priority) {
+      case 'high':
+        return 'גבוהה';
+      case 'medium':
+        return 'בינונית';
+      case 'low':
+        return 'נמוכה';
+      default:
+        return '';
+    }
+  };
+
   const completedCount = tasks.filter(task => task.completed).length;
   const totalCount = tasks.length;
 
@@ -78,22 +91,22 @@ function App() {
     <div className="App">
       <div className="container">
         <header className="header">
-          <h1>✨ Task Manager Demo</h1>
-          <p>A beautiful React TypeScript application</p>
+          <h1>✨ מנהל משימות - הדגמה</h1>
+          <p>יישום React TypeScript יפהפה</p>
         </header>
 
         <div className="stats">
           <div className="stat-item">
             <span className="stat-number">{totalCount}</span>
-            <span className="stat-label">Total Tasks</span>
+            <span className="stat-label">סך המשימות</span>
           </div>
           <div className="stat-item">
             <span className="stat-number">{completedCount}</span>
-            <span className="stat-label">Completed</span>
+            <span className="stat-label">הושלמו</span>
           </div>
           <div className="stat-item">
             <span className="stat-number">{totalCount - completedCount}</span>
-            <span className="stat-label">Pending</span>
+            <span className="stat-label">בהמתנה</span>
           </div>
         </div>
 
@@ -104,7 +117,7 @@ function App() {
               value={newTask}
               onChange={(e) => setNewTask(e.target.value)}
               onKeyPress={(e) => e.key === 'Enter' && addTask()}
-              placeholder="Add a new task..."
+              placeholder="הוסף משימה חדשה..."
               className="task-input"
             />
             <select
@@ -112,12 +125,12 @@ function App() {
               onChange={(e) => setPriority(e.target.value as 'low' | 'medium' | 'high')}
               className="priority-select"
             >
-              <option value="low">Low Priority</option>
-              <option value="medium">Medium Priority</option>
-              <option value="high">High Priority</option>
+              <option value="low">עדיפות נמוכה</option>
+              <option value="medium">עדיפות בינונית</option>
+              <option value="high">עדיפות גבוהה</option>
             </select>
             <button onClick={addTask} className="add-button">
-              Add Task
+              הוסף משימה
             </button>
           </div>
         </div>
@@ -127,26 +140,26 @@ function App() {
             onClick={() => setFilter('all')}
             className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
           >
-            All ({totalCount})
+            הכל ({totalCount})
           </button>
           <button
             onClick={() => setFilter('active')}
             className={`filter-btn ${filter === 'active' ? 'active' : ''}`}
           >
-            Active ({totalCount - completedCount})
+            פעילות ({totalCount - completedCount})
           </button>
           <button
             onClick={() => setFilter('completed')}
             className={`filter-btn ${filter === 'completed' ? 'active' : ''}`}
           >
-            Completed ({completedCount})
+            הושלמו ({completedCount})
           </button>
         </div>
 
         <div className="tasks-list">
           {filteredTasks.length === 0 ? (
             <div className="empty-state">
-              <p>No tasks found. Add a new task to get started!</p>
+              <p>לא נמצאו משימות. הוסיפו משימה כדי להתחיל!</p>
             </div>
           ) : (
             filteredTasks.map(task => (
@@ -166,7 +179,7 @@ function App() {
                     className="priority-badge"
                     style={{ backgroundColor: getPriorityColor(task.priority) }}
                   >
-                    {task.priority}
+                    {getPriorityLabel(task.priority)}
                   </span>
                 </div>
                 <div className="task-actions">
